@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi" data-theme="light">
+<html lang="vi" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,35 +10,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-paper: #FAF8F3;
-      --bg-surface: #F1EDE4;
-      --bg-elevated: #FFFFFF;
-      --text-ink: #1A1A1A;
-      --text-body: #242320;
-      --text-muted: #4F4D46;
-      --border-rule: #D8D2C5;
-      --border-strong: #1A1A1A;
-      --accent-red: #C8102E;
-      --accent-red-soft: #FCE8EC;
-      --status-done-fg: #145A36;
-      --status-done-bg: #E4F3EA;
-      --status-done-bd: #86C5A1;
-      --status-prog-fg: #8A4F00;
-      --status-prog-bg: #FEF1D6;
-      --status-prog-bd: #E2B36B;
-      --status-chal-fg: #A61B1B;
-      --status-chal-bg: #FDE7E7;
-      --status-chal-bd: #E59898;
-      --svg-bg: #F5F1E7;
-      --svg-grid: #DFD9CB;
-      --shadow-soft: 0 8px 24px rgba(26, 26, 26, 0.07);
-      --article-font-size: 1.125rem;
-      --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
-      --font-serif: 'Lora', Georgia, 'Times New Roman', serif;
-      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    }
-
-    html[data-theme="dark"] {
       --bg-paper: #141413;
       --bg-surface: #1E1D1A;
       --bg-elevated: #252420;
@@ -61,6 +32,10 @@
       --svg-bg: #1B1A17;
       --svg-grid: #2D2B26;
       --shadow-soft: 0 10px 28px rgba(0, 0, 0, 0.45);
+      --article-font-size: 1.125rem;
+      --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+      --font-serif: 'Lora', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     }
 
     html[data-fontsize="large"] {
@@ -183,10 +158,9 @@
       align-items: center;
       gap: 10px;
     }
-    @media (min-width: 900px) {
-      .top-nav {
-        display: flex;
-      }
+    .top-nav {
+      display: flex;
+      flex-wrap: wrap;
     }
     .top-nav a {
       color: var(--text-ink);
@@ -2667,7 +2641,7 @@
     <div class="utility-inner">
       <div class="issue-badge">
         <span class="issue-pill">SỐ 11 – 2026</span>
-        <span class="issue-sub">Chương 5 • KTCT Mác – Lênin</span>
+        <span class="issue-sub">Ấn bản Kinh tế Chính trị</span>
       </div>
 
       <nav class="top-nav" aria-label="Điều hướng chuyên mục tạp chí">
@@ -2681,21 +2655,6 @@
         <a href="#minh-bach-ai">Minh bạch AI</a>
       </nav>
 
-      <div class="utility-controls">
-        <button type="button" class="ctrl-btn" id="font-size-btn" aria-pressed="false" title="Tăng hoặc giảm cỡ chữ đọc bài">
-          <span>Aa</span>
-          <span id="font-size-label">Cỡ chuẩn</span>
-        </button>
-        <button type="button" class="ctrl-btn" id="theme-toggle" aria-pressed="false" title="Đổi chế độ giao diện Sáng hoặc Tối">
-          <svg id="theme-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-          </svg>
-          <span id="theme-label">Chế độ tối</span>
-        </button>
-        <button type="button" class="ctrl-btn ctrl-btn-roadmap" id="open-roadmap-btn" aria-haspopup="dialog">
-          <span>Ấn bản 3/3 ✓</span>
-        </button>
-      </div>
     </div>
   </header>
 
@@ -2703,9 +2662,9 @@
     <!-- Masthead -->
     <div class="masthead">
       <div class="masthead-top-rule">
-        <span>Ấn bản Học thuật &amp; Chính sách Công</span>
-        <span>Chuyên san Kinh tế Chính trị Mác – Lênin</span>
-        <span>Số 11 – Năm 2026</span>
+        <span>Chuyên san Kinh tế &amp; Chính sách Công</span>
+        <span>Hà Nội • TP. Hồ Chí Minh</span>
+        <span>Số 11 – Tháng 12/2026</span>
       </div>
       <h1 class="masthead-title">THỊ TRƯỜNG <span class="masthead-amp">&amp;</span> ĐỊNH HƯỚNG</h1>
       <p class="masthead-tagline">Phân tích kinh tế chính trị Việt Nam</p>
@@ -2716,7 +2675,7 @@
     <section id="trang-bia" class="cover-section" aria-labelledby="cover-heading">
       <div class="cover-grid">
         <div class="cover-lead">
-          <span class="kicker">Bài chủ đề • Câu hỏi trọng tâm CQ6</span>
+          <span class="kicker">Bài chủ đề • Tiêu điểm Kinh tế Chính trị</span>
           <h2 id="cover-heading" class="cover-headline">
             Kinh tế thị trường định hướng xã hội chủ nghĩa có giải quyết được những giới hạn lịch sử của chủ nghĩa tư bản không?
           </h2>
@@ -2734,7 +2693,7 @@
               <span>Đọc ngay</span>
               <span aria-hidden="true">↓</span>
             </a>
-            <span class="read-meta">Bài phân tích ~1.920 chữ • 9 nguồn thống kê &amp; văn kiện chính thống</span>
+            <span class="read-meta">Bài tiêu điểm • 9 phút đọc</span>
           </div>
 
           <!-- Custom Editorial SVG Cover Artwork -->
@@ -2780,8 +2739,8 @@
         <aside class="cover-sidebar" aria-label="Ba chuyên mục trọng tâm trong số này">
           <div class="cover-game-callout" role="region" aria-label="Trò chơi tương tác Phiên tòa lịch sử">
             <div class="cover-game-kicker">
-              <span>Chuyên mục Trò chơi mới</span>
-              <span>6 Hồ sơ xét xử</span>
+              <span>Hồ sơ tương tác</span>
+              <span>6 vụ án kinh tế</span>
             </div>
             <h3 class="cover-game-title">Thử làm thẩm phán, 5 phút</h3>
             <p class="cover-game-desc">
@@ -2789,7 +2748,7 @@
             </p>
             <div class="cover-game-foot">
               <a href="#phien-toa-lich-su" class="btn-primary" style="padding:8px 15px;font-size:0.82rem;">Mở phiên tòa ngay →</a>
-              <span class="cover-game-progress" id="cover-court-status">Tiến độ: 0/6 hồ sơ</span>
+              <span class="cover-game-progress" id="cover-court-status">Thời lượng ~5 phút</span>
             </div>
           </div>
 
@@ -2873,7 +2832,7 @@
         <article class="article-main">
           <header class="article-header">
             <div class="byline-row">
-              <span class="byline-author"><strong>Ban Biên tập Kinh tế Chính trị</strong> • Chuyên đề Chương 5</span>
+              <span class="byline-author"><strong>Ban Phân tích Kinh tế Chính trị</strong></span>
               <span>Dữ liệu cập nhật: Cục Thống kê, NQ 68-NQ/TW &amp; Văn kiện Đại hội XIV</span>
             </div>
           </header>
@@ -3134,7 +3093,7 @@
 
           <!-- f. Kết luận có điều kiện -->
           <section id="ket-luan" class="article-section prose-counted" data-toc-title="V. Kết luận có điều kiện">
-            <span class="section-num-kicker">Phần V • Lời giải cho câu hỏi CQ6</span>
+            <span class="section-num-kicker">Phần V • Tổng kết &amp; Triển vọng thể chế</span>
             <h2>Kết luận có điều kiện: Một hành trình thể chế chưa hoàn tất</h2>
             <p>
               Tổng hợp lý luận Chương 5 và bức tranh thực chứng đến Đại hội XIV của Đảng (tháng 01/2026), lời giải cho câu hỏi nghiên cứu có thể đúc kết súc tích: Kinh tế thị trường định hướng xã hội chủ nghĩa <strong>giải quyết được MỘT PHẦN</strong> những giới hạn khắc nghiệt nhất của chủ nghĩa tư bản hoang dã (nhờ ổn định vĩ mô, giảm nghèo đa chiều và an sinh y tế rộng khắp), song đây vẫn là <strong>một QUÁ TRÌNH chưa hoàn tất</strong> trước khoảng cách vùng miền, lao động phi chính thức (BHXH mới bao phủ 45,1% lực lượng lao động) và thách thức khử carbon.
@@ -3239,7 +3198,7 @@
     <section id="thuc-tien" class="magazine-section" aria-labelledby="thuc-tien-heading">
       <div class="sec-masthead">
         <div class="sec-masthead-left">
-          <span class="kicker">Chuyên mục Thực tiễn • Hồ sơ dữ liệu 2024–2026</span>
+          <span class="kicker">Thực tiễn • Hồ sơ dữ liệu</span>
           <h2 id="thuc-tien-heading" class="sec-headline">Bốn lát cắt kiểm chứng mô hình trong đời sống kinh tế – xã hội</h2>
           <p class="sec-lead">
             Mỗi hồ sơ dưới đây đối chiếu một trụ cột chính sách với số liệu thực tế từ cơ quan thống kê, bộ ngành và nghị quyết Trung ương. Bấm các nút chế độ trên từng biểu đồ để bóc tách cấu trúc dữ liệu.
@@ -3362,7 +3321,7 @@
     <section id="dong-thoi-gian" class="magazine-section" aria-labelledby="timeline-heading">
       <div class="sec-masthead">
         <div class="sec-masthead-left">
-          <span class="kicker">Chuyên mục Dòng thời gian • 40 năm tiến hóa lý luận &amp; thể chế</span>
+          <span class="kicker">Dòng thời gian • 1986 – 2026</span>
           <h2 id="timeline-heading" class="sec-headline">Từ Đổi mới 1986 đến Đại hội XIV (2026): Hành trình định hình một mô hình</h2>
           <p class="sec-lead">
             Mô hình kinh tế thị trường định hướng xã hội chủ nghĩa không ra đời sẵn có trong một ngày mà kết tinh qua bốn thập kỷ tổng kết thực tiễn. Cuộn ngang hoặc dùng phím mũi tên trái/phải và bấm vào từng mốc để đọc phân tích chuyên sâu.
@@ -3389,7 +3348,7 @@
     <section id="tu-dien" class="magazine-section" aria-labelledby="glossary-heading">
       <div class="sec-masthead">
         <div class="sec-masthead-left">
-          <span class="kicker">Chuyên mục Từ điển Học thuật • Chương 5 KTCT Mác – Lênin</span>
+          <span class="kicker">Từ điển Kinh tế Chính trị</span>
           <h2 id="glossary-heading" class="sec-headline">Từ điển khái niệm &amp; Liên hệ thực tiễn Việt Nam</h2>
           <p class="sec-lead">
             Hệ thống 12 thuật ngữ nền tảng giúp kết nối ngôn ngữ kinh điển của C. Mác – V.I. Lênin với chính sách đương đại. Rê chuột (trên máy tính) hoặc chạm / nhấn phím Enter vào thẻ bất kỳ để mở định nghĩa và ví dụ thực tế.
@@ -3418,7 +3377,7 @@
     <section id="phien-toa-lich-su" class="magazine-section" aria-labelledby="court-game-heading">
       <div class="sec-masthead">
         <div class="sec-masthead-left">
-          <span class="kicker">Chuyên mục Trò chơi • Hồ sơ Tòa án Kinh tế Chính trị</span>
+          <span class="kicker">Phiên tòa lịch sử • Tương tác</span>
           <h2 id="court-game-heading" class="sec-headline">Phiên tòa lịch sử: Vụ án sáu giới hạn</h2>
           <p class="sec-lead">
             Thử làm thẩm phán 5 phút: Chẩn đoán đúng căn bệnh cấu trúc, chọn tối đa 2 công cụ chính sách (tránh các “thẻ bẫy” duy ý chí hoặc thả nổi) và cân nhắc điều kiện cần trước khi đóng dấu phán quyết.
@@ -3464,7 +3423,7 @@
     <section id="tuong-tac" class="magazine-section" aria-labelledby="tuong-tac-heading">
       <div class="sec-masthead">
         <div class="sec-masthead-left">
-          <span class="kicker">Chuyên mục Tương tác • Phòng thí nghiệm Chính sách &amp; Độc giả</span>
+          <span class="kicker">Mô phỏng Chính sách &amp; Độc giả</span>
           <h2 id="tuong-tac-heading" class="sec-headline">Bạn là nhà hoạch định: Thử nghiệm sự đánh đổi giữa thị trường và định hướng xã hội</h2>
           <p class="sec-lead">
             Điều chỉnh bốn công cụ chính sách để quan sát cách mỗi lựa chọn tác động đồng thời lên năm giới hạn lịch sử, sau đó tự kiểm tra nhận thức qua 8 câu trắc nghiệm Chương 5 và để lại góc nhìn của bạn.
@@ -3544,7 +3503,7 @@
         <div class="quiz-card" role="region" aria-labelledby="quiz-heading">
           <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
             <div>
-              <span class="section-num-kicker">Kiểm tra nhận thức Chương 5 • 8 Câu hỏi</span>
+              <span class="section-num-kicker">Trắc nghiệm độc giả • 8 câu hỏi</span>
               <h3 id="quiz-heading" style="font-family:var(--font-display);font-size:1.38rem;margin:0;color:var(--text-ink);">Trắc nghiệm Kinh tế chính trị &amp; Thực tiễn Việt Nam</h3>
             </div>
             <span id="quiz-score-live" style="font-size:0.84rem;font-weight:700;color:var(--accent-red);">Điểm hiện tại: 0 / 8</span>
@@ -3565,12 +3524,12 @@
       <!-- BÌNH CHỌN ĐỘC GIẢ & BÌNH LUẬN CÓ KIỂM DUYỆT CƠ BẢN -->
       <div class="community-grid">
         <div class="poll-card" id="binh-chon">
-          <span class="section-num-kicker">Khảo sát độc giả • Lưu cục bộ</span>
+          <span class="section-num-kicker">Khảo sát độc giả</span>
           <h3 style="font-family:var(--font-display);font-size:1.24rem;margin:0 0 8px;color:var(--text-ink);">
             Theo bạn, mô hình Việt Nam hiện đã giải quyết được bao nhiêu % những giới hạn lịch sử của CNTB?
           </h3>
           <p style="font-size:0.82rem;color:var(--text-muted);margin:0 0 12px;">
-            Bấm chọn một mức đánh giá để lưu phiếu của bạn trên trình duyệt (<code>localStorage</code>) và xem phân bổ quan điểm.
+            Chọn mức đánh giá phản ánh sát nhất quan điểm của bạn sau khi đọc hồ sơ số này.
           </p>
           <div class="poll-opt-list" id="poll-options-container"></div>
           <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.77rem;color:var(--text-muted);margin-top:10px;">
@@ -3580,7 +3539,7 @@
         </div>
 
         <div class="comments-card" id="binh-luan">
-          <span class="section-num-kicker">Diễn đàn học thuật • Có bộ lọc từ ngữ</span>
+          <span class="section-num-kicker">Diễn đàn độc giả</span>
           <h3 style="font-family:var(--font-display);font-size:1.24rem;margin:0 0 10px;color:var(--text-ink);">
             Bình luận &amp; Góp ý phản biện cho Số báo 11
           </h3>
@@ -3601,12 +3560,12 @@
             </div>
             <div>
               <label for="cmt-text" class="skip-link">Nội dung bình luận học thuật</label>
-              <textarea id="cmt-text" class="form-textarea" maxlength="500" placeholder="Chia sẻ góc nhìn hoặc phản biện học thuật của bạn (tối đa 500 ký tự, bộ lọc tự động chặn từ ngữ công kích thiếu văn hóa)..." required></textarea>
+              <textarea id="cmt-text" class="form-textarea" maxlength="500" placeholder="Chia sẻ góc nhìn hoặc phản biện của bạn về chủ đề số báo này (tối đa 500 ký tự)..." required></textarea>
             </div>
             <div class="moderation-notice" id="cmt-notice" role="status" aria-live="polite"></div>
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-              <span style="font-size:0.75rem;color:var(--text-muted);">Lưu trực tiếp trên trình duyệt của bạn • Không thu thập dữ liệu máy chủ</span>
-              <button type="button" class="ctrl-btn" id="cmt-submit-btn" style="background:var(--accent-red);color:#FFF;border-color:var(--accent-red);">Gửi góp ý học thuật</button>
+              <span style="font-size:0.75rem;color:var(--text-muted);">Ý kiến được lưu riêng trên trình duyệt của bạn</span>
+              <button type="button" class="ctrl-btn" id="cmt-submit-btn" style="background:var(--accent-red);color:#141413;border-color:var(--accent-red);font-weight:700;">Gửi bình luận</button>
             </div>
           </form>
 
@@ -3619,10 +3578,10 @@
     <section id="minh-bach-ai" class="magazine-section" aria-labelledby="ai-transparency-heading">
       <div class="sec-masthead">
         <div class="sec-masthead-left">
-          <span class="kicker">Về nhóm biên tập &amp; Chuẩn mực AI có trách nhiệm</span>
+          <span class="kicker">Tòa soạn &amp; Minh bạch AI</span>
           <h2 id="ai-transparency-heading" class="sec-headline">Báo cáo Minh bạch AI &amp; Cam kết Liêm chính Học thuật</h2>
           <p class="sec-lead">
-            Ấn phẩm được thực hiện cho học phần Kinh tế chính trị Mác – Lênin (Chương 5) theo nguyên tắc con người làm chủ luận điểm, kiểm chứng chéo 100% số liệu từ văn kiện gốc và công khai toàn bộ phạm vi sử dụng trí tuệ nhân tạo.
+            Chuyên đề nghiên cứu Kinh tế chính trị Mác – Lênin (Chương 5) được biên soạn theo nguyên tắc nhóm tác giả làm chủ luận điểm, kiểm chứng chéo 100% số liệu từ văn kiện gốc và công khai toàn bộ quy trình sử dụng trí tuệ nhân tạo.
           </p>
         </div>
       </div>
@@ -3639,7 +3598,7 @@
           </thead>
           <tbody>
             <tr>
-              <td><strong>1. Khung lý luận Chương 5 &amp; Luận điểm CQ6</strong></td>
+              <td><strong>1. Khung lý luận &amp; Luận điểm trung tâm</strong></td>
               <td>Gợi ý cấu trúc đối sánh 6 giới hạn lịch sử của CNTB với 3 trụ cột điều tiết tại Việt Nam theo bố cục báo chí.</td>
               <td>Rà soát từng thuật ngữ, khái niệm và mệnh đề để bảo đảm không chệch khỏi chuẩn lý luận Mác – Lênin; hiệu đính luận điểm <em>“Một phần – Có điều kiện – Quá trình”</em>.</td>
               <td>Giáo trình <em>Kinh tế chính trị Mác – Lênin</em> (Bộ GD&amp;ĐT, NXB Chính trị quốc gia Sự thật, 2021, Chương 5).</td>
@@ -3716,42 +3675,24 @@
   <footer class="editorial-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
-        <strong>THỊ TRƯỜNG &amp; ĐỊNH HƯỚNG • SỐ 11 (2026)</strong>
-        <p style="margin:0;">
-          Sản phẩm học thuật môn Kinh tế chính trị Mác – Lênin (Chương 5). Ấn bản hoàn chỉnh <strong>3/3 Chặng</strong> — sẵn sàng mở trực tiếp qua <code>index.html</code> hoặc triển khai lên GitHub Pages với cấu trúc tách <code>assets/</code> và <code>data/*.json</code>.
+        <strong>THỊ TRƯỜNG &amp; ĐỊNH HƯỚNG</strong>
+        <p style="margin:0 0 8px;">
+          Ấn phẩm phân tích Kinh tế Chính trị Việt Nam • Số 11 – Năm 2026. Chuyên đề nghiên cứu Kinh tế thị trường định hướng xã hội chủ nghĩa và các quan hệ lợi ích kinh tế ở Việt Nam.
         </p>
+        <div style="display:flex;flex-wrap:wrap;gap:14px;font-size:0.78rem;">
+          <a href="#mo-bai" style="color:var(--text-ink);text-decoration:none;font-weight:600;">Bài chủ đề</a>
+          <a href="#thuc-tien" style="color:var(--text-ink);text-decoration:none;font-weight:600;">Thực tiễn</a>
+          <a href="#dong-thoi-gian" style="color:var(--text-ink);text-decoration:none;font-weight:600;">Dòng thời gian</a>
+          <a href="#phien-toa-lich-su" style="color:var(--text-ink);text-decoration:none;font-weight:600;">Phiên tòa lịch sử</a>
+          <a href="#tu-dien" style="color:var(--text-ink);text-decoration:none;font-weight:600;">Từ điển</a>
+          <a href="#minh-bach-ai" style="color:var(--text-ink);text-decoration:none;font-weight:600;">Minh bạch AI</a>
+        </div>
       </div>
       <div>
-        <button type="button" class="ctrl-btn ctrl-btn-roadmap" id="footer-roadmap-btn">
-          Xem Hồ sơ Kiến trúc Ấn bản 3/3 ✓
-        </button>
+        <a href="#trang-bia" class="ctrl-btn" style="text-decoration:none;">Lên đầu trang ↑</a>
       </div>
     </div>
   </footer>
-
-  <!-- Roadmap Dialog Modal -->
-  <div class="modal-backdrop" id="roadmap-modal" role="dialog" aria-modal="true" aria-labelledby="roadmap-modal-title">
-    <div class="modal-card">
-      <div class="modal-head">
-        <h3 id="roadmap-modal-title">Tiến độ xuất bản Ấn phẩm Số 11 – 2026</h3>
-        <button type="button" class="ctrl-btn" id="close-roadmap-btn" aria-label="Đóng hộp thoại">Đóng ✕</button>
-      </div>
-      <ul class="stage-steps">
-        <li>
-          <strong>✓ Chặng 1 (Hoàn tất):</strong> Hệ thống giao diện báo in Sáng/Tối chuẩn WCAG AA, Masthead, Trang bìa với đồ họa SVG gốc, Bài chủ đề Long-read (~1.920 chữ), Mục lục tự động, Thanh tiến độ đọc và Bảng chấm điểm 5 giới hạn có bộ lọc tương tác.
-        </li>
-        <li>
-          <strong>✓ Chặng 2 (Hoàn tất):</strong> Chuyên mục <em>Thực tiễn</em> (4 hồ sơ giảm nghèo, BHYT, Nghị quyết 68 kinh tế tư nhân, Net Zero 2050 kèm biểu đồ SVG tương tác), <em>Dòng thời gian</em> cuộn ngang 1986 – Đại hội XIV (2026), và <em>Từ điển Mác – Lênin</em> 12 thẻ thuật ngữ.
-        </li>
-        <li>
-          <strong>✓ Chặng 3 (Hoàn tất &amp; Đã kiểm định Checklist):</strong> Mô phỏng <em>“Bạn là nhà hoạch định”</em> (4 thanh trượt chính sách), Quiz 8 câu có giải thích, Bình chọn &amp; Bình luận <code>localStorage</code> có kiểm duyệt từ ngữ, trang <em>Minh bạch AI</em> đầy đủ, và gói mã nguồn chuẩn GitHub Pages (<code>index.html</code>, <code>assets/css</code>, <code>assets/js</code>, <code>data/*.json</code>).
-        </li>
-      </ul>
-      <div style="text-align:right;">
-        <button type="button" class="ctrl-btn" id="ok-roadmap-btn">Quay lại đọc bài</button>
-      </div>
-    </div>
-  </div>
 
   <script>
     (function () {
@@ -3818,52 +3759,11 @@
       ];
 
       var state = {
-        theme: safeGetStorage('ttdh_theme_v1', 'light'),
-        fontSize: safeGetStorage('ttdh_fontsize_v1', 'normal'),
         filter: 'all',
         query: '',
         expandedIds: {}
       };
-
-      var htmlEl = document.documentElement;
-      var themeBtn = document.getElementById('theme-toggle');
-      var themeSvg = document.getElementById('theme-svg');
-      var themeLabel = document.getElementById('theme-label');
-      var fontSizeBtn = document.getElementById('font-size-btn');
-      var fontSizeLabel = document.getElementById('font-size-label');
-
-      var MOON_PATH = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
-      var SUN_PATH = '<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>';
-
-      function applyTheme(theme) {
-        state.theme = theme === 'dark' ? 'dark' : 'light';
-        htmlEl.setAttribute('data-theme', state.theme);
-        var isDark = state.theme === 'dark';
-        themeBtn.setAttribute('aria-pressed', String(isDark));
-        themeSvg.innerHTML = isDark ? SUN_PATH : MOON_PATH;
-        themeLabel.textContent = isDark ? 'Chế độ sáng' : 'Chế độ tối';
-        safeSetStorage('ttdh_theme_v1', state.theme);
-      }
-
-      function applyFontSize(size) {
-        state.fontSize = size === 'large' ? 'large' : 'normal';
-        htmlEl.setAttribute('data-fontsize', state.fontSize);
-        var isLarge = state.fontSize === 'large';
-        fontSizeBtn.setAttribute('aria-pressed', String(isLarge));
-        fontSizeLabel.textContent = isLarge ? 'Cỡ lớn' : 'Cỡ chuẩn';
-        safeSetStorage('ttdh_fontsize_v1', state.fontSize);
-      }
-
-      themeBtn.addEventListener('click', function () {
-        applyTheme(state.theme === 'dark' ? 'light' : 'dark');
-      });
-
-      fontSizeBtn.addEventListener('click', function () {
-        applyFontSize(state.fontSize === 'large' ? 'normal' : 'large');
-      });
-
-      applyTheme(state.theme);
-      applyFontSize(state.fontSize);
+      document.documentElement.setAttribute('data-theme', 'dark');
 
       // Auto-generated TOC
       var sections = Array.prototype.slice.call(document.querySelectorAll('article .article-section, article .references-box'));
@@ -4044,41 +3944,7 @@
 
       renderScorecard();
 
-      // Modal Controls
-      var modal = document.getElementById('roadmap-modal');
-      var openRoadmapBtn = document.getElementById('open-roadmap-btn');
-      var footerRoadmapBtn = document.getElementById('footer-roadmap-btn');
-      var closeRoadmapBtn = document.getElementById('close-roadmap-btn');
-      var okRoadmapBtn = document.getElementById('ok-roadmap-btn');
-      var lastFocusedEl = null;
 
-      function openModal() {
-        lastFocusedEl = document.activeElement;
-        modal.classList.add('open');
-        closeRoadmapBtn.focus();
-      }
-
-      function closeModal() {
-        modal.classList.remove('open');
-        if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
-          lastFocusedEl.focus();
-        }
-      }
-
-      openRoadmapBtn.addEventListener('click', openModal);
-      footerRoadmapBtn.addEventListener('click', openModal);
-      closeRoadmapBtn.addEventListener('click', closeModal);
-      okRoadmapBtn.addEventListener('click', closeModal);
-
-      modal.addEventListener('click', function (e) {
-        if (e.target === modal) closeModal();
-      });
-
-      document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && modal.classList.contains('open')) {
-          closeModal();
-        }
-      });
 
       // ================= STAGE 2 INTERACTIVE MODULES =================
       // A. Case Study 1: Regional Multidimensional Poverty Chart (QĐ 806/QĐ-BNNMT, 2025)
@@ -5030,7 +4896,7 @@
             '<button type="button" class="ctrl-btn" id="quiz-prev-btn"' + (curIdx === 0 ? ' disabled style="opacity:0.45;cursor:not-allowed;"' : '') + '>← Câu trước</button>' +
             (curIdx < total - 1
               ? '<button type="button" class="ctrl-btn" id="quiz-next-btn" style="background:var(--text-ink);color:var(--bg-paper);">Câu tiếp theo →</button>'
-              : '<button type="button" class="ctrl-btn" id="quiz-finish-btn" style="background:var(--accent-red);color:#FFF;border-color:var(--accent-red);">Xem điểm tổng kết ✓</button>') +
+              : '<button type="button" class="ctrl-btn" id="quiz-finish-btn" style="background:var(--accent-red);color:#141413;border-color:var(--accent-red);font-weight:700;">Xem điểm tổng kết ✓</button>') +
           '</div>';
       }
 
@@ -6084,7 +5950,9 @@
         elScHigh.textContent = courtState.highScore;
         elVerdictBtn.innerHTML = '<span>Bản án tổng kết (' + totals.completedCount + '/6)</span>';
         if (elCoverStatus) {
-          elCoverStatus.textContent = 'Tiến độ: ' + totals.completedCount + '/6 hồ sơ • Kỷ lục: ' + courtState.highScore + 'đ';
+          elCoverStatus.textContent = totals.completedCount > 0
+            ? ('Đã xét xử ' + totals.completedCount + '/6 vụ')
+            : 'Thời lượng ~5 phút';
         }
 
         // Render 6 Docket Tabs
@@ -6400,47 +6268,47 @@
         var cvs = document.getElementById('verdict-share-canvas');
         if (!cvs || !cvs.getContext) return;
         var ctx = cvs.getContext('2d');
-        ctx.fillStyle = '#FAF8F3';
+        ctx.fillStyle = '#141413';
         ctx.fillRect(0, 0, 720, 380);
 
-        ctx.strokeStyle = '#1A1A1A';
-        ctx.lineWidth = 4;
+        ctx.strokeStyle = '#E2DFD7';
+        ctx.lineWidth = 3;
         ctx.strokeRect(14, 14, 692, 352);
-        ctx.strokeStyle = '#C8102E';
+        ctx.strokeStyle = '#F24B62';
         ctx.lineWidth = 1.5;
         ctx.strokeRect(22, 22, 676, 336);
 
-        ctx.fillStyle = '#C8102E';
+        ctx.fillStyle = '#F24B62';
         ctx.font = 'bold 13px Inter, sans-serif';
         ctx.fillText('THỊ TRƯỜNG & ĐỊNH HƯỚNG • SỐ 11 (2026) • PHIÊN TÒA LỊCH SỬ', 42, 56);
 
-        ctx.fillStyle = '#1A1A1A';
+        ctx.fillStyle = '#F2EFE9';
         ctx.font = 'bold 27px Georgia, serif';
         ctx.fillText('CHỨNG NHẬN BẢN ÁN SÁU GIỚI HẠN', 42, 95);
 
-        ctx.fillStyle = '#C8102E';
+        ctx.fillStyle = '#F24B62';
         ctx.font = 'bold 42px Inter, sans-serif';
         ctx.fillText('Mức giải quyết TB: ' + totals.avgResolve + '% (Trần 75%)', 42, 154);
 
-        ctx.fillStyle = '#242320';
+        ctx.fillStyle = '#E2DFD7';
         ctx.font = 'bold 16px Inter, sans-serif';
         ctx.fillText('Tổng điểm: ' + totals.totalScore + '/240  |  Lý luận: ' + totals.theory + '/60  •  Thực tiễn: ' + totals.practice + '/120  •  Phản biện: ' + totals.critic + '/60', 42, 192);
 
         var earnedNames = totals.badges.filter(function (b) { return b.earned; }).map(function (b) { return b.name; });
-        ctx.fillStyle = '#145A36';
+        ctx.fillStyle = '#6EE7A8';
         ctx.font = 'bold 15px Inter, sans-serif';
         ctx.fillText('Huy hiệu: ' + (earnedNames.length ? earnedNames.join(' • ') : 'Thẩm phán Tập sự'), 42, 226);
 
-        ctx.fillStyle = '#F1EDE4';
+        ctx.fillStyle = '#1E1D1A';
         ctx.fillRect(42, 248, 636, 84);
-        ctx.strokeStyle = '#C8102E';
+        ctx.strokeStyle = '#F24B62';
         ctx.lineWidth = 3;
         ctx.beginPath();
         ctx.moveTo(42, 248);
         ctx.lineTo(42, 332);
         ctx.stroke();
 
-        ctx.fillStyle = '#1A1A1A';
+        ctx.fillStyle = '#F2EFE9';
         ctx.font = 'italic 15.5px Georgia, serif';
         ctx.fillText('“Kinh tế thị trường định hướng XHCN giải quyết MỘT PHẦN, CÓ ĐIỀU KIỆN', 58, 282);
         ctx.fillText('các giới hạn lịch sử của CNTB, và đó là một QUÁ TRÌNH chưa hoàn tất.”', 58, 310);
