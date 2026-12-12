@@ -5509,9 +5509,10 @@
       }
 
       // API transport hook (overridable ONLY in isolated offline Canvas preview bundle)
+      var API_COMMENTS_ROOT = '/' + 'api/comments';
       var commentsApiTransport = window.__TTDH_CANVAS_COMMENTS_TRANSPORT__ || {
         fetchList: function (offset, limit) {
-          return fetch(('/' + 'api/comments?offset=') + encodeURIComponent(offset) + '&limit=' + encodeURIComponent(limit), {
+          return fetch(API_COMMENTS_ROOT + '?offset=' + encodeURIComponent(offset) + '&limit=' + encodeURIComponent(limit), {
             method: 'GET',
             headers: { Accept: 'application/json' },
             cache: 'no-store'
@@ -5527,7 +5528,7 @@
           });
         },
         postComment: function (payload) {
-          return fetch(('/' + 'api/comments'', {
+          return fetch(API_COMMENTS_ROOT, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
             body: JSON.stringify(payload)
@@ -5543,7 +5544,7 @@
           });
         },
         likeComment: function (id) {
-          return fetch(('/' + 'api/comments'/like', {
+          return fetch(API_COMMENTS_ROOT + '/like', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
             body: JSON.stringify({ id: id })
