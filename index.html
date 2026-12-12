@@ -2353,6 +2353,14 @@
       min-height: 82px;
       resize: vertical;
     }
+    .form-input:-webkit-autofill,
+    .form-input:-webkit-autofill:hover,
+    .form-input:-webkit-autofill:focus {
+      -webkit-text-fill-color: var(--text-ink);
+      -webkit-box-shadow: 0 0 0 1000px var(--bg-paper) inset;
+      caret-color: var(--text-ink);
+      transition: background-color 5000s ease-in-out 0s;
+    }
     .moderation-notice {
       font-size: 0.8rem;
       padding: 8px 11px;
@@ -5508,6 +5516,25 @@
         return pad(d.getDate()) + '/' + pad(d.getMonth() + 1) + '/' + d.getFullYear() + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
       }
 
+      function extractApiErrorMsg(body, status, fallbackMsg) {
+        if (status === 404) {
+          return 'Chưa tìm thấy endpoint /api/comments trên máy chủ (HTTP 404). Hãy đẩy thư mục api/ lên cùng nhánh GitHub với index.html và Redeploy trên Vercel.';
+        }
+        if (body && typeof body === 'object') {
+          if (typeof body.error === 'string' && body.error.trim()) {
+            return body.error.trim();
+          }
+          if (body.error && typeof body.error === 'object') {
+            var nested = typeof body.error.message === 'string' ? body.error.message.trim() : '';
+            if (nested) return nested + ' (HTTP ' + status + ')';
+          }
+          if (typeof body.message === 'string' && body.message.trim()) {
+            return body.message.trim();
+          }
+        }
+        return fallbackMsg + ' (HTTP ' + status + ').';
+      }
+
       // API transport hook (overridable ONLY in isolated offline Canvas preview bundle)
       var API_COMMENTS_ROOT = '/' + 'api/comments';
       var commentsApiTransport = window.__TTDH_CANVAS_COMMENTS_TRANSPORT__ || {
@@ -5519,7 +5546,7 @@
           }).then(function (r) {
             return r.json().catch(function () { return {}; }).then(function (body) {
               if (!r.ok) {
-                var err = new Error(body.error || ('Không thể tải bình luận (HTTP ' + r.status + ').'));
+                var err = new Error(extractApiErrorMsg(body, r.status, 'Không thể tải bình luận'));
                 err.status = r.status;
                 throw err;
               }
@@ -5535,7 +5562,7 @@
           }).then(function (r) {
             return r.json().catch(function () { return {}; }).then(function (body) {
               if (!r.ok) {
-                var err = new Error(body.error || ('Gửi bình luận thất bại (HTTP ' + r.status + ').'));
+                var err = new Error(extractApiErrorMsg(body, r.status, 'Gửi bình luận thất bại'));
                 err.status = r.status;
                 throw err;
               }
@@ -5551,7 +5578,7 @@
           }).then(function (r) {
             return r.json().catch(function () { return {}; }).then(function (body) {
               if (!r.ok) {
-                var err = new Error(body.error || ('Không thể ghi nhận lượt thích (HTTP ' + r.status + ').'));
+                var err = new Error(extractApiErrorMsg(body, r.status, 'Không thể ghi nhận lượt thích'));
                 err.status = r.status;
                 throw err;
               }
@@ -5934,7 +5961,7 @@
             forumState.loadingMore = false;
             if (cmtRefreshBtn) cmtRefreshBtn.disabled = false;
             if (!opts.silentPoll) {
-              forumState.errorMsg = (err && err.message) ? err.message : 'Lỗi kết nối mạng khi tải bình luận. Vui lòng thử lại.';
+              forumState.errorMsg = (err && typeof err.message === 'string' && err.message !== '[object Object]') ? err.message : 'Lỗi kết nối mạng khi tải bình luận. Vui lòng thử lại.';
               renderForumList();
             }
           });
@@ -6002,7 +6029,7 @@
             return loadForumComments({ manual: true });
           })
           .catch(function (err) {
-            showCmtNotice((err && err.message) ? err.message : 'Không thể gửi bình luận lúc này. Vui lòng thử lại.', 'warn');
+            showCmtNotice((err && typeof err.message === 'string' && err.message !== '[object Object]') ? err.message : 'Không thể gửi bình luận lúc này. Vui lòng thử lại.', 'warn');
           })
           .then(function () {
             forumState.submittingMain = false;
@@ -6056,7 +6083,7 @@
             return loadForumComments({ manual: true });
           })
           .catch(function (err) {
-            showInlineMsg((err && err.message) ? err.message : 'Không thể gửi trả lời lúc này. Vui lòng thử lại.', false);
+            showInlineMsg((err && typeof err.message === 'string' && err.message !== '[object Object]') ? err.message : 'Không thể gửi trả lời lúc này. Vui lòng thử lại.', false);
           })
           .then(function () {
             forumState.submittingReply = false;

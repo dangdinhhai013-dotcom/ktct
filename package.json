@@ -1,0 +1,12 @@
+{
+  "name": "tap-chi-thi-truong-dinh-huong",
+  "version": "4.1.0",
+  "private": true,
+  "description": "Tạp chí Kinh tế Chính trị THỊ TRƯỜNG & ĐỊNH HƯỚNG - Số 11 (2026) kèm Vercel Serverless API bình luận dùng chung",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "@upstash/redis": "^1.34.3"
+  }
+}
