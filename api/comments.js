@@ -234,18 +234,30 @@ async function readJsonBody(req) {
   }
   return new Promise((resolve, reject) => {
     let raw = '';
+    let settled = false;
     req.on('data', (chunk) => {
+      if (settled) return;
       raw += chunk.toString('utf8');
-      if (raw.length > 32 * 1024) reject(new Error('PAYLOAD_TOO_LARGE'));
+      if (raw.length > 32 * 1024) {
+        settled = true;
+        if (typeof req.destroy === 'function') req.destroy();
+        reject(new Error('PAYLOAD_TOO_LARGE'));
+      }
     });
     req.on('end', () => {
+      if (settled) return;
+      settled = true;
       try {
         resolve(raw ? JSON.parse(raw) : {});
       } catch (_) {
         reject(new Error('INVALID_JSON'));
       }
     });
-    req.on('error', reject);
+    req.on('error', (err) => {
+      if (settled) return;
+      settled = true;
+      reject(err);
+    });
   });
 }
 
@@ -290,7 +302,15 @@ function parseQueryAndPath(req) {
   const parts = pathname.split('/').filter(Boolean);
   const lastSeg = parts[parts.length - 1] || '';
   const isLikePath = lastSeg === 'like' || query.action === 'like';
-  const pathId = (!isLikePath && lastSeg && lastSeg !== 'comments') ? decodeURIComponent(lastSeg) : (query.id || '');
+  let decodedSeg = '';
+  if (!isLikePath && lastSeg && lastSeg !== 'comments') {
+    try {
+      decodedSeg = decodeURIComponent(lastSeg);
+    } catch (_) {
+      decodedSeg = '';
+    }
+  }
+  const pathId = decodedSeg || (query.id || '');
   return { query, isLikePath, targetId: sanitizeString(String(pathId), false) };
 }
 
